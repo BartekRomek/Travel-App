@@ -11,7 +11,7 @@ services:
       - "5432:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
-    # DODANE: Sprawdzanie zdrowia bazy (Healthcheck)
+
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U admin -d travel_db"]
       interval: 3s
@@ -26,7 +26,7 @@ services:
       - "8000:8000"
     depends_on:
       db:
-        condition: service_healthy # DODANE: Czekaj aż baza będzie "healthy"
+        condition: service_healthy
     environment:
       - DATABASE_URL=postgresql://admin:secretpassword@db:5432/travel_db
     env_file:

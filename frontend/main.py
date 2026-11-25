@@ -24,7 +24,7 @@ st.markdown("""
     </style>
 """, unsafe_allow_html=True)
 
-# --- HELPERY DO PDF ---
+# HELPERY DO PDF ---
 def ensure_fonts():
     fonts = {
         "Roboto-Regular.ttf": "https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.66/fonts/Roboto/Roboto-Regular.ttf",
@@ -257,7 +257,7 @@ def show_dashboard(json_str):
     except Exception as e:
         st.error(f"Wystąpił błąd wyświetlania danych: {e}")
 
-# --- GŁÓWNY UKŁAD STRONY ---
+# GŁÓWNY UKŁAD STRONY
 col_h1, col_h2 = st.columns([4, 1])
 with col_h1:
     st.title("Planer Podróży AI")

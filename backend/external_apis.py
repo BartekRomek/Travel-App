@@ -55,7 +55,7 @@ def wmo_code_to_text(code):
     if code >= 95: return "Burza"
     return "Pochmurno"
 
-# --- API 3: Ticketmaster (Wydarzenia) ---
+# API 3: Ticketmaster
 def get_ticketmaster_events(lat, lon, start_date_str, end_date_str):
     """
     Pobiera wydarzenia (Muzyka, Sport, Sztuka) w okolicy w zadanym terminie.
@@ -67,7 +67,7 @@ def get_ticketmaster_events(lat, lon, start_date_str, end_date_str):
     try:
         # Format daty Ticketmaster: YYYY-MM-DDTHH:mm:ssZ
         start_dt = f"{start_date_str}T00:00:00Z"
-        # Jeśli end_date to ten sam dzień, dodajemy czas do końca dnia
+
         end_dt = f"{end_date_str}T23:59:59Z"
 
         url = "https://app.ticketmaster.com/discovery/v2/events.json"
@@ -89,7 +89,6 @@ def get_ticketmaster_events(lat, lon, start_date_str, end_date_str):
             if "_embedded" in data and "events" in data["_embedded"]:
                 events = []
                 for e in data["_embedded"]["events"]:
-                    # Pobieramy najmniejsze zdjęcie (dla oszczędności transferu) lub pierwsze
                     img_url = e["images"][0]["url"] if e.get("images") else ""
                     
                     event_info = {

@@ -17,7 +17,7 @@ def get_db():
 
 oauth2_scheme = OAuth2PasswordBearer(tokenUrl="/api/auth/login")
 
-# --- MODELE DANYCH (TWARDA WALIDACJA SERWEROWA) ---
+# MODELE DANYCH (TWARDA WALIDACJA SERWEROWA)
 class RegisterReq(BaseModel):
     username: str = Field(..., min_length=3, max_length=50)
     email: str = Field(..., min_length=5, max_length=100)
