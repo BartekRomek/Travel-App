@@ -1,11 +1,15 @@
+import os
 import bcrypt
 from datetime import datetime, timedelta
 from jose import jwt, JWTError
 from backend import models
 
 # .ENV
-SECRET_KEY = "tajny-klucz-planer-ai"
+SECRET_KEY = os.getenv("JWT_SECRET_KEY")
 ALGORITHM = "HS256"
+
+if not SECRET_KEY:
+    raise RuntimeError("Brak JWT_SECRET_KEY w zmiennych środowiskowych")
 
 def verify_password(plain_password, hashed_password):
     return bcrypt.checkpw(plain_password.encode('utf-8'), hashed_password.encode('utf-8'))
