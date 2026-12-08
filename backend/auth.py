@@ -4,7 +4,7 @@ from jose import jwt, JWTError
 from backend import models
 
 # .ENV
-SECRET_KEY = "bardzo-tajny-klucz-planer-ai"
+SECRET_KEY = "tajny-klucz-planer-ai"
 ALGORITHM = "HS256"
 
 def verify_password(plain_password, hashed_password):
