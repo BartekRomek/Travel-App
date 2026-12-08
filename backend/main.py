@@ -7,7 +7,6 @@ from backend import models, database, auth, ai_service
 
 app = FastAPI(title="Travel AI API")
 
-# Tworzymy bazę przy starcie
 models.Base.metadata.create_all(bind=database.engine)
 
 def get_db():
@@ -17,7 +16,7 @@ def get_db():
 
 oauth2_scheme = OAuth2PasswordBearer(tokenUrl="/api/auth/login")
 
-# MODELE DANYCH (TWARDA WALIDACJA SERWEROWA)
+# MODELE DANYCH
 class RegisterReq(BaseModel):
     username: str = Field(..., min_length=3, max_length=50)
     email: str = Field(..., min_length=5, max_length=100)
@@ -44,7 +43,7 @@ class SaveTripReq(BaseModel):
     plan_json: str
 
 
-# --- ENDPOINTY AUTORYZACJI (/api/auth/...) ---
+#ENDPOINTY AUTORYZACJI
 
 @app.post("/api/auth/register", tags=["Auth"])
 def register(user: RegisterReq, db: Session = Depends(get_db)):
@@ -68,7 +67,7 @@ def login(creds: LoginReq, db: Session = Depends(get_db)):
     return {"access_token": token, "token_type": "bearer"}
 
 
-# --- ENDPOINTY PODRÓŻY (/api/trips/...) ---
+#ENDPOINTY PODRÓŻY
 
 @app.post("/api/trips/generate", tags=["Trips"])
 def generate(trip: TripReq):
