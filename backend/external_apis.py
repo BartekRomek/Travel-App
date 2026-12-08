@@ -2,7 +2,7 @@ import requests
 import os
 from datetime import datetime, timedelta
 
-# API 1: Kurs waluty
+#API 1: Kursy walut
 def get_nbp_exchange_rate(currency_code):
     if currency_code == "PLN": return 1.0
     try:
@@ -14,7 +14,7 @@ def get_nbp_exchange_rate(currency_code):
         print(f"Błąd NBP: {e}")
     return None
 
-# API 2: Open-Meteo
+#API 2: Pogoda
 def get_weather_forecast(lat, lon, start_date_str):
     try:
         start = datetime.strptime(start_date_str, "%Y-%m-%d").date()
